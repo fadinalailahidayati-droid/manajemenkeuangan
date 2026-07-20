@@ -18,6 +18,7 @@ class User:
 # ================= TRANSAKSI =================
 
 class Transaksi:
+    
     def __init__(self, tanggal, jenis, nominal, kategori, catatan):
         self.tanggal = tanggal
         self.jenis = jenis
