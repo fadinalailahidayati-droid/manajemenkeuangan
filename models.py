@@ -71,12 +71,12 @@ class ManajemenKeuangan:
     def tambah_transaksi(self, username, transaksi):
 
         supabase.table("transaksi").insert({
-        "username": username,
-        "tanggal": transaksi.tanggal,
-        "jenis": transaksi.jenis,
-        "nominal": transaksi.nominal,
-        "kategori": transaksi.kategori,
-        "catatan": transaksi.catatan
+            "username": username,
+            "tanggal": transaksi.tanggal,
+            "jenis": transaksi.jenis,
+            "nominal": transaksi.nominal,
+            "kategori": transaksi.kategori,
+            "catatan": transaksi.catatan
     }).execute()
 
     # ---------- HITUNG SALDO ----------
