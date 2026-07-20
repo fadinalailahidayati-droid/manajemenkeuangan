@@ -68,9 +68,11 @@ def dashboard():
     if "login" not in session:
         return redirect("/")
 
-    transaksi = keuangan.baca_data()
+    username = session["login"]
 
-    pemasukan, pengeluaran, saldo = keuangan.hitung_saldo()
+    transaksi = keuangan.baca_data(username)
+
+    pemasukan, pengeluaran, saldo = keuangan.hitung_saldo(username)
 
     return render_template(
         "dashboard.html",
@@ -92,14 +94,16 @@ def tambah():
     if request.method == "POST":
 
         transaksi = Transaksi(
-    request.form["tanggal"],
-    request.form["jenis"],
-    request.form["nominal"].replace(".", ""),
-    request.form["kategori"],
-    request.form["catatan"]
+            request.form["tanggal"],
+            request.form["jenis"],
+            request.form["nominal"].replace(".", ""),
+            request.form["kategori"],
+            request.form["catatan"]
 )
 
-        keuangan.tambah_transaksi(transaksi)
+        username = session["login"]
+
+        keuangan.tambah_transaksi(username, transaksi)
 
         return redirect("/dashboard")
 

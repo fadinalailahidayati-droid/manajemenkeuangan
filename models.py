@@ -1,5 +1,4 @@
-import json
-import os
+from database import supabase
 
 # ================= USER =================
 
@@ -8,17 +7,10 @@ class User:
         self.username = username
         self.password = password
 
-    def to_dict(self):
-        return {
-            "username": self.username,
-            "password": self.password
-        }
-
 
 # ================= TRANSAKSI =================
 
 class Transaksi:
-    
     def __init__(self, tanggal, jenis, nominal, kategori, catatan):
         self.tanggal = tanggal
         self.jenis = jenis
@@ -26,90 +18,71 @@ class Transaksi:
         self.kategori = kategori
         self.catatan = catatan
 
-    def to_dict(self):
-        return {
-            "tanggal": self.tanggal,
-            "jenis": self.jenis,
-            "nominal": self.nominal,
-            "kategori": self.kategori,
-            "catatan": self.catatan
-        }
-
 
 # ================= MANAJEMEN KEUANGAN =================
 
 class ManajemenKeuangan:
 
-    def __init__(self):
-        self.user_file = "users.json"
-        self.transaksi_file = "data.json"
-
-    # ---------- USER ----------
-
-    def baca_user(self):
-
-        if not os.path.exists(self.user_file):
-            return []
-
-        with open(self.user_file, "r") as f:
-            return json.load(f)
-
-    def simpan_user(self, users):
-
-        with open(self.user_file, "w") as f:
-            json.dump(users, f, indent=4)
-
+    # ---------- REGISTER ----------
     def register(self, user):
 
-        users = self.baca_user()
+        # Cek apakah username sudah ada
+        cek = supabase.table("users") \
+            .select("*") \
+            .eq("username", user.username) \
+            .execute()
 
-        for u in users:
-            if u["username"] == user.username:
-                return False
+        if len(cek.data) > 0:
+            return False
 
-        users.append(user.to_dict())
-
-        self.simpan_user(users)
+        # Simpan user baru
+        supabase.table("users").insert({
+            "username": user.username,
+            "password": user.password
+        }).execute()
 
         return True
 
+
+    # ---------- LOGIN ----------
     def login(self, username, password):
 
-        users = self.baca_user()
+        hasil = supabase.table("users") \
+            .select("*") \
+            .eq("username", username) \
+            .eq("password", password) \
+            .execute()
 
-        for user in users:
+        return len(hasil.data) > 0
 
-            if user["username"] == username and user["password"] == password:
-                return True
 
-        return False
+    # ---------- BACA DATA ----------
+    def baca_data(self, username):
 
-    # ---------- TRANSAKSI ----------
+        hasil = supabase.table("transaksi") \
+            .select("*") \
+            .eq("username", username) \
+            .execute()
 
-    def baca_data(self):
+        return hasil.data
 
-        if not os.path.exists(self.transaksi_file):
-            return []
 
-        with open(self.transaksi_file, "r") as f:
-            return json.load(f)
+    # ---------- TAMBAH TRANSAKSI ----------
+    def tambah_transaksi(self, username, transaksi):
 
-    def simpan_data(self, data):
+        supabase.table("transaksi").insert({
+        "username": username,
+        "tanggal": transaksi.tanggal,
+        "jenis": transaksi.jenis,
+        "nominal": transaksi.nominal,
+        "kategori": transaksi.kategori,
+        "catatan": transaksi.catatan
+    }).execute()
 
-        with open(self.transaksi_file, "w") as f:
-            json.dump(data, f, indent=4)
+    # ---------- HITUNG SALDO ----------
+    def hitung_saldo(self, username):
 
-    def tambah_transaksi(self, transaksi):
-
-        data = self.baca_data()
-
-        data.append(transaksi.to_dict())
-
-        self.simpan_data(data)
-
-    def hitung_saldo(self):
-
-        data = self.baca_data()
+        data = self.baca_data(username)
 
         pemasukan = 0
         pengeluaran = 0
@@ -117,10 +90,9 @@ class ManajemenKeuangan:
         for item in data:
 
             if item["jenis"] == "Pemasukan":
-                pemasukan += item["nominal"]
-
+                pemasukan += int(item["nominal"])
             else:
-                pengeluaran += item["nominal"]
+                pengeluaran += int(item["nominal"])
 
         saldo = pemasukan - pengeluaran
 
