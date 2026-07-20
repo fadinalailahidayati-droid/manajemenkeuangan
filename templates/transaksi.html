@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Tambah Transaksi</h2>
+
+<form method="POST">
+
+<label>Tanggal</label>
+<input type="date" name="tanggal" required>
+
+<label>Jenis</label>
+<select name="jenis">
+    <option>Pemasukan</option>
+    <option>Pengeluaran</option>
+</select>
+
+<label>Nominal</label>
+<input
+    type="text"
+    id="nominal"
+    name="nominal"
+    placeholder="Rp 0"
+    required>
+
+<label>Kategori</label>
+<input type="text" name="kategori" required>
+
+<label>Catatan</label>
+<input type="text" name="catatan">
+
+<button type="submit">Simpan</button>
+
+</form>
+
+<a href="/dashboard">Kembali</a>
+
+<!-- Tambahkan JavaScript DI SINI -->
+<script>
+const nominal = document.getElementById("nominal");
+
+nominal.addEventListener("input", function (e) {
+
+    let angka = e.target.value.replace(/\D/g, "");
+
+    if (angka === "") {
+        e.target.value = "";
+        return;
+    }
+
+    e.target.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+});
+</script>
+
+{% endblock %}

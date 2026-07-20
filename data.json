@@ -1,0 +1,28 @@
+[
+    {
+        "tanggal": "2000-11-11",
+        "jenis": "Pemasukan",
+        "nominal": 1000000,
+        "kategori": "gatau"
+    },
+    {
+        "tanggal": "2000-11-11",
+        "jenis": "Pengeluaran",
+        "nominal": 1200,
+        "kategori": "gatau"
+    },
+    {
+        "tanggal": "2026-07-20",
+        "jenis": "Pengeluaran",
+        "nominal": 50000,
+        "kategori": "makan ",
+        "catatan": ""
+    },
+    {
+        "tanggal": "2026-07-20",
+        "jenis": "Pengeluaran",
+        "nominal": 3000,
+        "kategori": "parkir",
+        "catatan": ""
+    }
+]

@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<h3>Ringkasan Keuangan</h3>
+
+<p>
+    <strong>Total Pemasukan :</strong>
+    Rp {{ "{:,}".format(pemasukan).replace(",", ".") }}
+</p>
+
+<p>
+    <strong>Total Pengeluaran :</strong>
+    Rp {{ "{:,}".format(pengeluaran).replace(",", ".") }}
+</p>
+
+<p>
+    <strong>Saldo :</strong>
+    Rp {{ "{:,}".format(saldo).replace(",", ".") }}
+</p>
+
+<hr>
+
+<a href="/tambah">Tambah Transaksi</a>
+
+&nbsp;&nbsp;
+
+<a href="/logout">Logout</a>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>No</th>
+        <th>Tanggal</th>
+        <th>Jenis</th>
+        <th>Nominal</th>
+        <th>Kategori</th>
+    </tr>
+
+    {% for item in transaksi %}
+
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.tanggal }}</td>
+        <td>{{ item.jenis }}</td>
+        <td>Rp {{ "{:,}".format(item.nominal).replace(",", ".") }}</td>
+        <td>{{ item.kategori }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
